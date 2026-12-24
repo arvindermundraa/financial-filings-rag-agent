@@ -11,7 +11,7 @@ Tools:
   calculator(expression)                     - safe arithmetic for ratios and % changes
 
 Guardrails: a hard step limit, answers must cite pages that were actually retrieved (any
-citation the model invents is dropped and flagged), and the model is told to say it could
+citation the model invents is flagged, not removed), and the model is told to say it could
 not find the answer instead of guessing.
 """
 from __future__ import annotations
