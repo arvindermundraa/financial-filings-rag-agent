@@ -48,7 +48,7 @@ individual questions, but there is no separate held-out set; all numbers are on 
 `python -m finrag.cli eval-answers` runs the agent on every question, then a separate LLM call grades
 each answer against the gold answer (CORRECT / INCORRECT / REFUSED). It also reports how often the
 answer cites a gold page and how often the model cited a page it never retrieved (these citations are
-stripped and flagged). Results are written to `results/answer_eval.json`.
+flagged, not removed from the answer text). Results are written to `results/answer_eval.json`.
 
 ## How it works
 
