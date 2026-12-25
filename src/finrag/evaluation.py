@@ -131,9 +131,10 @@ INCORRECT otherwise."""
 
 
 def judge(client, model: str, question: str, gold: str, answer: str) -> str:
-    resp = client.messages.create(model=model, max_tokens=5, temperature=0, messages=[
+    resp = client.messages.create(model=model, max_tokens=1024, messages=[
         {"role": "user", "content": JUDGE_PROMPT.format(question=question, gold=gold, answer=answer)}])
-    word = resp.content[0].text.strip().upper()
+    # the model may think first, so the verdict is not always the first block
+    word = "".join(b.text for b in resp.content if b.type == "text").strip().upper()
     return word if word in {"CORRECT", "INCORRECT", "REFUSED"} else "INCORRECT"
 
 

@@ -30,8 +30,7 @@ class ClaudeModel:
 
     def __call__(self, system: str, messages: list[dict], tools: list[dict]) -> dict:
         resp = self.client.messages.create(model=self.model, max_tokens=self.max_tokens,
-                                           temperature=0, system=system, tools=tools,
-                                           messages=messages)
+                                           system=system, tools=tools, messages=messages)
         return {"stop_reason": resp.stop_reason,
                 "content": [b.model_dump(exclude_none=True) for b in resp.content],
                 "usage": {"input_tokens": resp.usage.input_tokens,
